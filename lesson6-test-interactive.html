@@ -1,0 +1,1747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📚 Lesson 6 Vocabulary Test - Literary Adventure!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            min-height: 100vh;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            border: 4px solid #ff6b9d;
+        }
+
+        .header h1 {
+            font-size: 3.5em;
+            margin-bottom: 15px;
+            background: linear-gradient(45deg, #ff6b9d, #c44569, #f8b500, #00d2ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: rainbow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes rainbow {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+
+        .header p {
+            font-size: 1.4em;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .progress-container {
+            background: #e0e0e0;
+            height: 30px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 20px 0;
+            border: 3px solid #ff6b9d;
+        }
+
+        .progress-bar {
+            background: linear-gradient(45deg, #ff6b9d, #c44569, #f8b500);
+            height: 100%;
+            width: 0%;
+            transition: width 0.5s ease;
+            border-radius: 15px;
+            animation: pulse 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.8; }
+            100% { opacity: 1; }
+        }
+
+        .navigation {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 25px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            border: 3px solid #ff6b9d;
+        }
+
+        .nav-btn {
+            background: linear-gradient(45deg, #ff6b9d, #c44569);
+            color: white;
+            border: none;
+            padding: 18px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(45deg, #f8b500, #feca57);
+            transform: scale(1.1);
+            animation: bounce 0.5s ease;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: scale(1.1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.95);
+            margin: 30px 0;
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            display: none;
+            border: 4px solid #ff6b9d;
+        }
+
+        .section.active {
+            display: block;
+            animation: slideIn 0.6s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section h2 {
+            color: #c44569;
+            margin-bottom: 25px;
+            font-size: 2.8em;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .question-container {
+            background: white;
+            padding: 30px;
+            margin: 25px 0;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            border: 3px solid #00b894;
+        }
+
+        .question-number {
+            background: linear-gradient(45deg, #00b894, #00cec9);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 15px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .option-group {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .option-group:hover {
+            background: #e9ecef;
+            border-color: #ff6b9d;
+        }
+
+        .sentence-input {
+            width: 100%;
+            padding: 15px;
+            border: 3px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+            margin: 10px 0;
+            transition: all 0.3s ease;
+        }
+
+        .sentence-input:focus {
+            border-color: #ff6b9d;
+            outline: none;
+            box-shadow: 0 0 10px rgba(255, 107, 157, 0.3);
+        }
+
+        .multiple-choice {
+            display: grid;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .choice-option {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 3px solid transparent;
+            font-size: 1.1em;
+            font-weight: bold;
+        }
+
+        .choice-option:hover {
+            background: #e9ecef;
+            transform: scale(1.02);
+        }
+
+        .choice-option.selected {
+            border-color: #ff6b9d;
+            background: #ffeef7;
+        }
+
+        .choice-option.correct {
+            background: #d4edda;
+            border-color: #28a745;
+            animation: correctPulse 0.5s ease;
+        }
+
+        .choice-option.incorrect {
+            background: #f8d7da;
+            border-color: #dc3545;
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes correctPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .word-replacement {
+            background: #fff3cd;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 15px 0;
+            border: 3px solid #ffc107;
+        }
+
+        .bold-phrase {
+            background: #ff6b9d;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 8px;
+            font-weight: bold;
+            text-decoration: line-through;
+            margin: 0 5px;
+        }
+
+        .replacement-input {
+            background: #e8f5e8;
+            border: 3px solid #28a745;
+            padding: 8px 15px;
+            border-radius: 8px;
+            margin: 0 5px;
+            font-weight: bold;
+            color: #155724;
+        }
+
+        .synonym-matching {
+            background: #e3f2fd;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 15px 0;
+            border: 3px solid #2196f3;
+        }
+
+        .synonym-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .word-list {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #ddd;
+        }
+
+        .word-item {
+            background: #f8f9fa;
+            padding: 10px 15px;
+            margin: 5px 0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .word-item:hover {
+            background: #e9ecef;
+            transform: scale(1.02);
+        }
+
+        .word-item.selected {
+            border-color: #ff6b9d;
+            background: #ffeef7;
+        }
+
+        .passage-container {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fab1a0 100%);
+            padding: 35px;
+            border-radius: 20px;
+            margin: 25px 0;
+            border: 4px solid #e17055;
+        }
+
+        .passage-text {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            line-height: 1.8;
+            font-size: 1.1em;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .passage-question {
+            background: white;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 15px;
+            border: 3px solid #e17055;
+        }
+
+        .vocab-highlight {
+            background: #ff6b9d;
+            color: white;
+            padding: 2px 6px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .fun-fact-box {
+            background: linear-gradient(135deg, #a8e6cf 0%, #dcedc1 100%);
+            padding: 30px;
+            border-radius: 20px;
+            margin: 25px 0;
+            border-left: 8px solid #00b894;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .fun-fact-box h3 {
+            color: #00695c;
+            margin-bottom: 15px;
+            font-size: 1.8em;
+        }
+
+        .quiz-container {
+            background: linear-gradient(135deg, #e8f5e8 0%, #f0f8ff 100%);
+            padding: 40px;
+            border-radius: 25px;
+            margin: 30px 0;
+            border: 4px solid #28a745;
+        }
+
+        .quiz-question {
+            background: white;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 15px;
+            border: 3px solid #28a745;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #00b894, #00cec9);
+            color: white;
+            border: none;
+            padding: 18px 35px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn.secondary {
+            background: linear-gradient(45deg, #fd79a8, #fdcb6e);
+        }
+
+        .results-container {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fab1a0 100%);
+            padding: 40px;
+            border-radius: 20px;
+            margin: 25px 0;
+            border: 4px solid #e17055;
+            text-align: center;
+            display: none;
+        }
+
+        .stars {
+            font-size: 4em;
+            margin: 25px 0;
+            animation: twinkle 1s ease infinite alternate;
+        }
+
+        @keyframes twinkle {
+            from { opacity: 0.5; transform: scale(1); }
+            to { opacity: 1; transform: scale(1.2); }
+        }
+
+        .score-display {
+            font-size: 2.5em;
+            color: #d63031;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+
+            .header h1 {
+                font-size: 2.5em;
+            }
+
+            .navigation {
+                flex-direction: column;
+            }
+
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .synonym-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 Lesson 6 Vocabulary Test</h1>
+            <p>Discover the power of words! Master vocabulary through literary adventure! ✍️📖</p>
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <p id="progressText">Progress: 0% Complete</p>
+        </div>
+
+        <div class="navigation">
+            <button class="nav-btn active" onclick="showSection('intro')">🌟 Instructions</button>
+            <button class="nav-btn" onclick="showSection('sectionA')">📝 A: Finding Meanings</button>
+            <button class="nav-btn" onclick="showSection('sectionB')">✏️ B: Just the Right Word</button>
+            <button class="nav-btn" onclick="showSection('sectionC')">🎯 C: Applying Meanings</button>
+            <button class="nav-btn" onclick="showSection('sectionD')">🔄 D: Word Study</button>
+            <button class="nav-btn" onclick="showSection('sectionE')">📖 E: Passage</button>
+            <button class="nav-btn" onclick="showSection('quiz')">🧠 Ultimate Quiz</button>
+            <button class="nav-btn" onclick="showSection('results')">🏆 Results</button>
+        </div>
+
+        <!-- Instructions Section -->
+        <div id="intro" class="section active">
+            <h2>🌟 Welcome to Your Literary Adventure!</h2>
+            
+            <div class="fun-fact-box">
+                <h3>📚 Get Ready to Explore!</h3>
+                <p>You're about to embark on an exciting vocabulary journey through the world of literature and history! This test covers all the powerful words from Lesson 6. Each section tests your knowledge in a different way, just like different chapters in a great book!</p>
+            </div>
+
+            <div class="question-container">
+                <h3>📚 Your Lesson 6 Vocabulary Words:</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin: 20px 0;">
+                    <div style="background: #e3f2fd; padding: 15px; border-radius: 10px; text-align: center;">
+                        <strong>abolish</strong><br>
+                        <em>to bring to an end</em>
+                    </div>
+                    <div style="background: #f3e5f5; padding: 15px; border-radius: 10px; text-align: center;">
+                        <strong>agony</strong><br>
+                        <em>great pain or suffering</em>
+                    </div>
+                    <div style="background: #e8f5e8; padding: 15px; border-radius: 10px; text-align: center;">
+                        <strong>catapult</strong><br>
+                        <em>to move with great force</em>
+                    </div>
+                    <div style="background: #fff3e0; padding: 15px; border-radius: 10px; text-align: center;">
+                        <strong>character</strong><br>
+                        <em>special qualities; person in story</em>
+                    </div>
+                    <div style="background: #fce4ec; padding: 15px; border-radius: 10px; text-align: center;">
+                        <strong>denounce</strong><br>
+                        <em>to speak out against</em>
+                    </div>
+                    <div style="background: #e0f2f1; padding: 15px; border-radius: 10px; text-align: center;">
+                        <strong>escalate</strong><br>
+                        <em>to increase in scope</em>
+                    </div>
+                    <div style="background: #f1f8e9; padding: 15px; border-radius: 10px; text-align: center;">
+                        <strong>grim</strong><br>
+                        <em>cruel; stern; unpleasant</em>
+                    </div>
+                    <div style="background: #e8eaf6; padding: 15px; border-radius: 10px; text-align: center;">
+                        <strong>harbor</strong><br>
+                        <em>to give shelter; to hold feelings</em>
+                    </div>
+                    <div style="background: #fff8e1; padding: 15px; border-radius: 10px; text-align: center;">
+                        <strong>inflict</strong><br>
+                        <em>to cause pain</em>
+                    </div>
+                    <div style="background: #f9fbe7; padding: 15px; border-radius: 10px; text-align: center;">
+                        <strong>loathe</strong><br>
+                        <em>to hate greatly</em>
+                    </div>
+                    <div style="background: #e3f2fd; padding: 15px; border-radius: 10px; text-align: center;">
+                        <strong>meddle</strong><br>
+                        <em>to interfere in others' affairs</em>
+                    </div>
+                    <div style="background: #f3e5f5; padding: 15px; border-radius: 10px; text-align: center;">
+                        <strong>monstrous</strong><br>
+                        <em>horrible; extremely large</em>
+                    </div>
+                    <div style="background: #e8f5e8; padding: 15px; border-radius: 10px; text-align: center;">
+                        <strong>rouse</strong><br>
+                        <em>to awaken; to stir up</em>
+                    </div>
+                    <div style="background: #fff3e0; padding: 15px; border-radius: 10px; text-align: center;">
+                        <strong>steadfast</strong><br>
+                        <em>unchanging; loyal</em>
+                    </div>
+                    <div style="background: #fce4ec; padding: 15px; border-radius: 10px; text-align: center;">
+                        <strong>translate</strong><br>
+                        <em>to put into different language</em>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="btn" onclick="showSection('sectionA')" style="font-size: 20px; padding: 20px 40px;">
+                    🚀 Start Your Literary Journey!
+                </button>
+            </div>
+        </div>
+
+        <!-- Section A: Finding Meanings -->
+        <div id="sectionA" class="section">
+            <h2>📝 Section A: Finding Meanings</h2>
+            
+            <div class="fun-fact-box">
+                <h3>🎯 Instructions</h3>
+                <p>Choose two phrases to form a sentence that correctly uses a word from Word List 6. Write each sentence in the space provided.</p>
+            </div>
+
+            <div class="question-container">
+                <div class="question-number">Question 1</div>
+                <div class="options-grid">
+                    <div class="option-group">
+                        <strong>(a)</strong> involve oneself in the affairs of others.<br>
+                        <strong>(b)</strong> hold certain thoughts in the mind.
+                    </div>
+                    <div class="option-group">
+                        <strong>(c)</strong> To translate is to<br>
+                        <strong>(d)</strong> To meddle is to
+                    </div>
+                </div>
+                <input type="text" class="sentence-input" placeholder="Write your complete sentence here..." data-answer="To meddle is to involve oneself in the affairs of others.">
+            </div>
+
+            <div class="question-container">
+                <div class="question-number">Question 2</div>
+                <div class="options-grid">
+                    <div class="option-group">
+                        <strong>(a)</strong> A harbor is something that<br>
+                        <strong>(b)</strong> is expressed in another language.
+                    </div>
+                    <div class="option-group">
+                        <strong>(c)</strong> hurls objects with great force.<br>
+                        <strong>(d)</strong> A catapult is something that
+                    </div>
+                </div>
+                <input type="text" class="sentence-input" placeholder="Write your complete sentence here..." data-answer="A catapult is something that hurls objects with great force.">
+            </div>
+
+            <div class="question-container">
+                <div class="question-number">Question 3</div>
+                <div class="options-grid">
+                    <div class="option-group">
+                        <strong>(a)</strong> feels resentment against others.<br>
+                        <strong>(b)</strong> is not easily changed by others.
+                    </div>
+                    <div class="option-group">
+                        <strong>(c)</strong> A monstrous person is one who<br>
+                        <strong>(d)</strong> A steadfast person is one who
+                    </div>
+                </div>
+                <input type="text" class="sentence-input" placeholder="Write your complete sentence here..." data-answer="A steadfast person is one who is not easily changed by others.">
+            </div>
+
+            <div class="question-container">
+                <div class="question-number">Question 4</div>
+                <div class="options-grid">
+                    <div class="option-group">
+                        <strong>(a)</strong> To loathe something is to<br>
+                        <strong>(b)</strong> To translate something is to
+                    </div>
+                    <div class="option-group">
+                        <strong>(c)</strong> express it in a different language.<br>
+                        <strong>(d)</strong> present it for the first time.
+                    </div>
+                </div>
+                <input type="text" class="sentence-input" placeholder="Write your complete sentence here..." data-answer="To translate something is to express it in a different language.">
+            </div>
+
+            <div class="question-container">
+                <div class="question-number">Question 5</div>
+                <div class="options-grid">
+                    <div class="option-group">
+                        <strong>(a)</strong> one that is very wicked.<br>
+                        <strong>(b)</strong> An agonizing decision is
+                    </div>
+                    <div class="option-group">
+                        <strong>(c)</strong> one that keeps getting put off.<br>
+                        <strong>(d)</strong> A monstrous decision is
+                    </div>
+                </div>
+                <input type="text" class="sentence-input" placeholder="Write your complete sentence here..." data-answer="A monstrous decision is one that is very wicked.">
+            </div>
+
+            <div class="question-container">
+                <div class="question-number">Question 6</div>
+                <div class="options-grid">
+                    <div class="option-group">
+                        <strong>(a)</strong> a protected place for boats.<br>
+                        <strong>(b)</strong> anything that shocks or horrifies.
+                    </div>
+                    <div class="option-group">
+                        <strong>(c)</strong> A harbor is<br>
+                        <strong>(d)</strong> A character is
+                    </div>
+                </div>
+                <input type="text" class="sentence-input" placeholder="Write your complete sentence here..." data-answer="A harbor is a protected place for boats.">
+            </div>
+
+            <div class="question-container">
+                <div class="question-number">Question 7</div>
+                <div class="options-grid">
+                    <div class="option-group">
+                        <strong>(a)</strong> To rouse someone is to<br>
+                        <strong>(b)</strong> say that person's name out loud.
+                    </div>
+                    <div class="option-group">
+                        <strong>(c)</strong> wake up that person.<br>
+                        <strong>(d)</strong> To denounce someone is to
+                    </div>
+                </div>
+                <input type="text" class="sentence-input" placeholder="Write your complete sentence here..." data-answer="To rouse someone is to wake up that person.">
+            </div>
+
+            <div class="question-container">
+                <div class="question-number">Question 8</div>
+                <div class="options-grid">
+                    <div class="option-group">
+                        <strong>(a)</strong> a person's special qualities.<br>
+                        <strong>(b)</strong> Character is
+                    </div>
+                    <div class="option-group">
+                        <strong>(c)</strong> deliberate rudeness.<br>
+                        <strong>(d)</strong> Agony is
+                    </div>
+                </div>
+                <input type="text" class="sentence-input" placeholder="Write your complete sentence here..." data-answer="Character is a person's special qualities.">
+            </div>
+
+            <div class="question-container">
+                <div class="question-number">Question 9</div>
+                <div class="options-grid">
+                    <div class="option-group">
+                        <strong>(a)</strong> find its causes.<br>
+                        <strong>(b)</strong> To denounce a quarrel is to
+                    </div>
+                    <div class="option-group">
+                        <strong>(c)</strong> say that it is wrong.<br>
+                        <strong>(d)</strong> To escalate a quarrel is to
+                    </div>
+                </div>
+                <input type="text" class="sentence-input" placeholder="Write your complete sentence here..." data-answer="To escalate a quarrel is to find its causes.">
+            </div>
+
+            <div class="question-container">
+                <div class="question-number">Question 10</div>
+                <div class="options-grid">
+                    <div class="option-group">
+                        <strong>(a)</strong> To loathe something is to<br>
+                        <strong>(b)</strong> have an understanding of it.
+                    </div>
+                    <div class="option-group">
+                        <strong>(c)</strong> To abolish something is to<br>
+                        <strong>(d)</strong> feel hatred for it.
+                    </div>
+                </div>
+                <input type="text" class="sentence-input" placeholder="Write your complete sentence here..." data-answer="To loathe something is to feel hatred for it.">
+            </div>
+
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="btn" onclick="checkSectionA()">✅ Check My Answers</button>
+                <button class="btn secondary" onclick="showSection('sectionB')">➡️ Next: Section B</button>
+            </div>
+        </div>
+
+        <!-- Section B: Just the Right Word -->
+        <div id="sectionB" class="section">
+            <h2>✏️ Section B: Just the Right Word</h2>
+            
+            <div class="fun-fact-box">
+                <h3>🎯 Instructions</h3>
+                <p>Improve each sentence by crossing out the bold phrase and replacing it with a word (or form of the word) from Word List 6.</p>
+            </div>
+
+            <div class="word-replacement">
+                <div class="question-number">Question 1</div>
+                <p>Overnight, someone had put up a <span class="bold-phrase">gigantic and very unattractive</span> billboard across the street.</p>
+                <input type="text" class="replacement-input" placeholder="Replace with..." data-answer="monstrous">
+            </div>
+
+            <div class="word-replacement">
+                <div class="question-number">Question 2</div>
+                <p>Americans in 1776 were <span class="bold-phrase">stirred into action</span> by Thomas Paine's writings.</p>
+                <input type="text" class="replacement-input" placeholder="Replace with..." data-answer="roused">
+            </div>
+
+            <div class="word-replacement">
+                <div class="question-number">Question 3</div>
+                <p>I was in <span class="bold-phrase">very great pain</span> after I fell and twisted my ankle.</p>
+                <input type="text" class="replacement-input" placeholder="Replace with..." data-answer="agony">
+            </div>
+
+            <div class="word-replacement">
+                <div class="question-number">Question 4</div>
+                <p>The school <span class="bold-phrase">did away with</span> the rules that prevented girls from playing on the baseball team.</p>
+                <input type="text" class="replacement-input" placeholder="Replace with..." data-answer="abolished">
+            </div>
+
+            <div class="word-replacement">
+                <div class="question-number">Question 5</div>
+                <p>Ida still <span class="bold-phrase">holds on to</span> feelings of mistrust toward Fern, who made promises she knew she could not keep.</p>
+                <input type="text" class="replacement-input" placeholder="Replace with..." data-answer="harbors">
+            </div>
+
+            <div class="word-replacement">
+                <div class="question-number">Question 6</div>
+                <p>The <span class="bold-phrase">people written about</span> in Judy Blume's books seem like real people to me.</p>
+                <input type="text" class="replacement-input" placeholder="Replace with..." data-answer="characters">
+            </div>
+
+            <div class="word-replacement">
+                <div class="question-number">Question 7</div>
+                <p>The burned-out buildings were a <span class="bold-phrase">disturbing and unpleasant</span> sign that the city had been under attack.</p>
+                <input type="text" class="replacement-input" placeholder="Replace with..." data-answer="grim">
+            </div>
+
+            <div class="word-replacement">
+                <div class="question-number">Question 8</div>
+                <p>The quarrel between us <span class="bold-phrase">became more and more serious</span>, until we no longer spoke to each other.</p>
+                <input type="text" class="replacement-input" placeholder="Replace with..." data-answer="escalated">
+            </div>
+
+            <div class="word-replacement">
+                <div class="question-number">Question 9</div>
+                <p>The Beatles were <span class="bold-phrase">suddenly lifted</span> to world fame in the early 1960s.</p>
+                <input type="text" class="replacement-input" placeholder="Replace with..." data-answer="catapulted">
+            </div>
+
+            <div class="word-replacement">
+                <div class="question-number">Question 10</div>
+                <p>The 1994 earthquake <span class="bold-phrase">was the cause of</span> heavy damage throughout much of Los Angeles.</p>
+                <input type="text" class="replacement-input" placeholder="Replace with..." data-answer="inflicted">
+            </div>
+
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="btn" onclick="checkSectionB()">✅ Check My Answers</button>
+                <button class="btn secondary" onclick="showSection('sectionC')">➡️ Next: Section C</button>
+            </div>
+        </div>
+
+        <!-- Section C: Applying Meanings -->
+        <div id="sectionC" class="section">
+            <h2>🎯 Section C: Applying Meanings</h2>
+            
+            <div class="fun-fact-box">
+                <h3>🎯 Instructions</h3>
+                <p>Circle the letter or letters of each correct answer. A question may have more than one correct answer.</p>
+            </div>
+
+            <div class="question-container">
+                <div class="question-number">Question 1</div>
+                <p><strong>Which of the following might be denounced?</strong></p>
+                <div class="multiple-choice">
+                    <div class="choice-option" onclick="selectChoice(this, 'c1', ['a', 'c', 'd'])" data-value="a">(a) a plane's arrival</div>
+                    <div class="choice-option" onclick="selectChoice(this, 'c1', ['a', 'c', 'd'])" data-value="b">(b) a scoundrel</div>
+                    <div class="choice-option" onclick="selectChoice(this, 'c1', ['a', 'c', 'd'])" data-value="c">(c) an act of cruelty</div>
+                    <div class="choice-option" onclick="selectChoice(this, 'c1', ['a', 'c', 'd'])" data-value="d">(d) a bad law</div>
+                </div>
+            </div>
+
+            <div class="question-container">
+                <div class="question-number">Question 2</div>
+                <p><strong>Which of the following can be harbored?</strong></p>
+                <div class="multiple-choice">
+                    <div class="choice-option" onclick="selectChoice(this, 'c2', ['a', 'c', 'd'])" data-value="a">(a) anger</div>
+                    <div class="choice-option" onclick="selectChoice(this, 'c2', ['a', 'c', 'd'])" data-value="b">(b) a car</div>
+                    <div class="choice-option" onclick="selectChoice(this, 'c2', ['a', 'c', 'd'])" data-value="c">(c) a runaway child</div>
+                    <div class="choice-option" onclick="selectChoice(this, 'c2', ['a', 'c', 'd'])" data-value="d">(d) hatred</div>
+                </div>
+            </div>
+
+            <div class="question-container">
+                <div class="question-number">Question 3</div>
+                <p><strong>Which of the following can be abolished?</strong></p>
+                <div class="multiple-choice">
+                    <div class="choice-option" onclick="selectChoice(this, 'c3', ['a', 'b', 'c', 'd'])" data-value="a">(a) a rule</div>
+                    <div class="choice-option" onclick="selectChoice(this, 'c3', ['a', 'b', 'c', 'd'])" data-value="b">(b) an idea</div>
+                    <div class="choice-option" onclick="selectChoice(this, 'c3', ['a', 'b', 'c', 'd'])" data-value="c">(c) a law</div>
+                    <div class="choice-option" onclick="selectChoice(this, 'c3', ['a', 'b', 'c', 'd'])" data-value="d">(d) a custom</div>
+                </div>
+            </div>
+
+            <div class="question-container">
+                <div class="question-number">Question 4</div>
+                <p><strong>Which of the following might meddlesome persons do?</strong></p>
+                <div class="multiple-choice">
+                    <div class="choice-option" onclick="selectChoice(this, 'c4', ['b', 'c'])" data-value="a">(a) keep to themselves</div>
+                    <div class="choice-option" onclick="selectChoice(this, 'c4', ['b', 'c'])" data-value="b">(b) offer advice freely</div>
+                    <div class="choice-option" onclick="selectChoice(this, 'c4', ['b', 'c'])" data-value="c">(c) ask a lot of questions</div>
+                    <div class="choice-option" onclick="selectChoice(this, 'c4', ['b', 'c'])" data-value="d">(d) mind their own business</div>
+                </div>
+            </div>
+
+            <div class="question-container">
+                <div class="question-number">Question 5</div>
+                <p><strong>Which of the following can be translated?</strong></p>
+                <div class="multiple-choice">
+                    <div class="choice-option" onclick="selectChoice(this, 'c5', ['a', 'b', 'c'])" data-value="a">(a) paintings</div>
+                    <div class="choice-option" onclick="selectChoice(this, 'c5', ['a', 'b', 'c'])" data-value="b">(b) music</div>
+                    <div class="choice-option" onclick="selectChoice(this, 'c5', ['a', 'b', 'c'])" data-value="c">(c) books</div>
+                    <div class="choice-option" onclick="selectChoice(this, 'c5', ['a', 'b', 'c'])" data-value="d">(d) laughter</div>
+                </div>
+            </div>
+
+            <div class="question-container">
+                <div class="question-number">Question 6</div>
+                <p><strong>Which of the following is a character?</strong></p>
+                <div class="multiple-choice">
+                    <div class="choice-option" onclick="selectChoice(this, 'c6', ['a', 'b', 'c'])" data-value="a">(a) Snow White</div>
+                    <div class="choice-option" onclick="selectChoice(this, 'c6', ['a', 'b', 'c'])" data-value="b">(b) &</div>
+                    <div class="choice-option" onclick="selectChoice(this, 'c6', ['a', 'b', 'c'])" data-value="c">(c) 9</div>
+                    <div class="choice-option" onclick="selectChoice(this, 'c6', ['a', 'b', 'c'])" data-value="d">(d) optimism</div>
+                </div>
+            </div>
+
+            <div class="question-container">
+                <div class="question-number">Question 7</div>
+                <p><strong>Which of the following can be grim?</strong></p>
+                <div class="multiple-choice">
+                    <div class="choice-option" onclick="selectChoice(this, 'c7', ['a', 'c'])" data-value="a">(a) news</div>
+                    <div class="choice-option" onclick="selectChoice(this, 'c7', ['a', 'c'])" data-value="b">(b) jubilation</div>
+                    <div class="choice-option" onclick="selectChoice(this, 'c7', ['a', 'c'])" data-value="c">(c) weather</div>
+                    <div class="choice-option" onclick="selectChoice(this, 'c7', ['a', 'c'])" data-value="d">(d) vegetables</div>
+                </div>
+            </div>
+
+            <div class="question-container">
+                <div class="question-number">Question 8</div>
+                <p><strong>Which of the following could be agonizing?</strong></p>
+                <div class="multiple-choice">
+                    <div class="choice-option" onclick="selectChoice(this, 'c8', ['a', 'b'])" data-value="a">(a) a bad toothache</div>
+                    <div class="choice-option" onclick="selectChoice(this, 'c8', ['a', 'b'])" data-value="b">(b) the death of a friend</div>
+                    <div class="choice-option" onclick="selectChoice(this, 'c8', ['a', 'b'])" data-value="c">(c) a persistent cold</div>
+                    <div class="choice-option" onclick="selectChoice(this, 'c8', ['a', 'b'])" data-value="d">(d) a distraction</div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="btn" onclick="checkSectionC()">✅ Check My Answers</button>
+                <button class="btn secondary" onclick="showSection('sectionD')">➡️ Next: Section D</button>
+            </div>
+        </div>
+
+        <!-- Section D: Word Study -->
+        <div id="sectionD" class="section">
+            <h2>🔄 Section D: Word Study</h2>
+            
+            <div class="fun-fact-box">
+                <h3>🎯 Instructions</h3>
+                <p>Write the synonym of each of the words on the left in the space next to it. Choose from the words on the right, which are in a different order.</p>
+            </div>
+
+            <div class="synonym-matching">
+                <div class="question-number">Synonym Matching</div>
+                <p><strong>Write the synonym of each word in the space next to it. Choose from the words on the right.</strong></p>
+                
+                <div class="synonym-grid">
+                    <div class="word-list">
+                        <h4>Words to Match:</h4>
+                        <div style="display: flex; align-items: center; margin: 10px 0;">
+                            <span style="width: 120px; font-weight: bold;">1. conquer</span>
+                            <input type="text" class="sentence-input" style="width: 200px; margin-left: 20px;" placeholder="Write synonym..." data-answer="defeat">
+                        </div>
+                        <div style="display: flex; align-items: center; margin: 10px 0;">
+                            <span style="width: 120px; font-weight: bold;">2. sever</span>
+                            <input type="text" class="sentence-input" style="width: 200px; margin-left: 20px;" placeholder="Write synonym..." data-answer="cut">
+                        </div>
+                        <div style="display: flex; align-items: center; margin: 10px 0;">
+                            <span style="width: 120px; font-weight: bold;">3. obscure</span>
+                            <input type="text" class="sentence-input" style="width: 200px; margin-left: 20px;" placeholder="Write synonym..." data-answer="unclear">
+                        </div>
+                        <div style="display: flex; align-items: center; margin: 10px 0;">
+                            <span style="width: 120px; font-weight: bold;">4. extract</span>
+                            <input type="text" class="sentence-input" style="width: 200px; margin-left: 20px;" placeholder="Write synonym..." data-answer="remove">
+                        </div>
+                        <div style="display: flex; align-items: center; margin: 10px 0;">
+                            <span style="width: 120px; font-weight: bold;">5. accurate</span>
+                            <input type="text" class="sentence-input" style="width: 200px; margin-left: 20px;" placeholder="Write synonym..." data-answer="correct">
+                        </div>
+                        <div style="display: flex; align-items: center; margin: 10px 0;">
+                            <span style="width: 120px; font-weight: bold;">6. steadfast</span>
+                            <input type="text" class="sentence-input" style="width: 200px; margin-left: 20px;" placeholder="Write synonym..." data-answer="loyal">
+                        </div>
+                        <div style="display: flex; align-items: center; margin: 10px 0;">
+                            <span style="width: 120px; font-weight: bold;">7. loathing</span>
+                            <input type="text" class="sentence-input" style="width: 200px; margin-left: 20px;" placeholder="Write synonym..." data-answer="hatred">
+                        </div>
+                        <div style="display: flex; align-items: center; margin: 10px 0;">
+                            <span style="width: 120px; font-weight: bold;">8. grim</span>
+                            <input type="text" class="sentence-input" style="width: 200px; margin-left: 20px;" placeholder="Write synonym..." data-answer="stern">
+                        </div>
+                        <div style="display: flex; align-items: center; margin: 10px 0;">
+                            <span style="width: 120px; font-weight: bold;">9. terse</span>
+                            <input type="text" class="sentence-input" style="width: 200px; margin-left: 20px;" placeholder="Write synonym..." data-answer="short">
+                        </div>
+                        <div style="display: flex; align-items: center; margin: 10px 0;">
+                            <span style="width: 120px; font-weight: bold;">10. puny</span>
+                            <input type="text" class="sentence-input" style="width: 200px; margin-left: 20px;" placeholder="Write synonym..." data-answer="weak">
+                        </div>
+                    </div>
+                    <div class="word-list">
+                        <h4>Choose from these synonyms:</h4>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 15px;">
+                            <div style="background: #f8f9fa; padding: 10px; border-radius: 8px; text-align: center; font-weight: bold;">remove</div>
+                            <div style="background: #f8f9fa; padding: 10px; border-radius: 8px; text-align: center; font-weight: bold;">hatred</div>
+                            <div style="background: #f8f9fa; padding: 10px; border-radius: 8px; text-align: center; font-weight: bold;">correct</div>
+                            <div style="background: #f8f9fa; padding: 10px; border-radius: 8px; text-align: center; font-weight: bold;">stern</div>
+                            <div style="background: #f8f9fa; padding: 10px; border-radius: 8px; text-align: center; font-weight: bold;">short</div>
+                            <div style="background: #f8f9fa; padding: 10px; border-radius: 8px; text-align: center; font-weight: bold;">defeat</div>
+                            <div style="background: #f8f9fa; padding: 10px; border-radius: 8px; text-align: center; font-weight: bold;">weak</div>
+                            <div style="background: #f8f9fa; padding: 10px; border-radius: 8px; text-align: center; font-weight: bold;">cut</div>
+                            <div style="background: #f8f9fa; padding: 10px; border-radius: 8px; text-align: center; font-weight: bold;">loyal</div>
+                            <div style="background: #f8f9fa; padding: 10px; border-radius: 8px; text-align: center; font-weight: bold;">unclear</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="btn" onclick="checkSectionD()">✅ Check My Answers</button>
+                <button class="btn secondary" onclick="showSection('sectionE')">➡️ Next: Section E</button>
+            </div>
+        </div>
+
+        <!-- Section E: Passage -->
+        <div id="sectionE" class="section">
+            <h2>📖 Section E: Passage</h2>
+            
+            <div class="fun-fact-box">
+                <h3>🎯 Instructions</h3>
+                <p>Read the passage. Then answer the questions that follow it. If a question does not contain a vocabulary word from the lesson's word list, use one in your answer. Use each word only once.</p>
+            </div>
+
+            <div class="passage-container">
+                <h3>📚 The Pen Is Mightier Than the Sword</h3>
+                <div class="passage-text">
+                    <p>In the early nineteenth century, a number of Americans supported slavery, a practice that had been widely accepted since ancient times. Even people who <span class="vocab-highlight">loathed</span> slavery, and there were a great many, thought that there was little that one person could do about it. They were wrong. Harriet Beecher Stowe, who was born in Litchfield, Connecticut, in 1811, was someone who caused important changes. She believed that slavery was a <span class="vocab-highlight">monstrous</span> crime. While living in Ohio in the 1840s, she used her house to <span class="vocab-highlight">harbor</span> slaves. The slaves had escaped from their southern owners and were making their way north to freedom. In 1850, Harriet moved to Maine with her minister husband. There she wrote a novel called Uncle Tom's Cabin. The book not only awakened people to the horrors of slavery but also <span class="vocab-highlight">catapulted</span> her to world fame.</p>
+                    
+                    <p>Her book painted a <span class="vocab-highlight">grim</span> picture of slave life. Readers shared the <span class="vocab-highlight">agony</span> that the slave mother Eliza felt when she accidentally overheard that her only child was to be sold to a slave trader. They eagerly followed Eliza's adventures. First Eliza escaped with her child. Together they crossed the half-frozen Ohio River by jumping from one broken piece of ice to the next. Armed men and yelping dogs were close behind. Readers breathed a sigh of relief when Eliza and her child reached Canada and freedom.</p>
+                    
+                    <p>Another <span class="vocab-highlight">character</span> in the book is the wise and kindly slave, Uncle Tom. He was sold to Simon Legree. Legree was a man who took pleasure in <span class="vocab-highlight">inflicting</span> severe punishment on his slaves. He ordered Uncle Tom to give a whipping to a sick and weak female slave who had failed to pick enough cotton. Tom refused. So Legree had him whipped instead. Later, Uncle Tom <span class="vocab-highlight">steadfastly</span> refused to tell Legree where two of his runaway slaves were hiding. Legree had him beaten so severely that he died. Readers wept.</p>
+                    
+                    <p>Uncle Tom's Cabin sold millions of copies. It was <span class="vocab-highlight">translated</span> into many different languages. It was also made into a stage play. The play was performed all over the world. The book helped <span class="vocab-highlight">rouse</span> the people of America, especially those in the North, into demanding an end to slavery. Of course, not everyone looked with favor on Uncle Tom's Cabin. It was banned in the South. Slave owners and their supporters accused Harriet Beecher Stowe of <span class="vocab-highlight">meddling</span> in their lives. She ignored their protests; she continued to <span class="vocab-highlight">denounce</span> slavery in speeches, articles, and books.</p>
+                    
+                    <p>The quarrel between North and South over the question of slavery <span class="vocab-highlight">escalated</span>. In 1863, in the middle of the Civil War, President Abraham Lincoln signed an order <span class="vocab-highlight">abolishing</span> slavery in states then under Confederate control. Harriet Beecher Stowe's novel played no small part in bringing about the war that ended slavery. Her life shows that just one determined person can make a difference.</p>
+                </div>
+
+                <div class="passage-question">
+                    <div class="question-number">Question 1</div>
+                    <p><strong>What differing views did Americans have of slavery?</strong></p>
+                    <input type="text" class="sentence-input" placeholder="Your answer..." data-answer="Some supported slavery while others loathed it">
+                </div>
+
+                <div class="passage-question">
+                    <div class="question-number">Question 2</div>
+                    <p><strong>What happened to the quarrel between North and South over slavery?</strong></p>
+                    <input type="text" class="sentence-input" placeholder="Your answer..." data-answer="It escalated">
+                </div>
+
+                <div class="passage-question">
+                    <div class="question-number">Question 3</div>
+                    <p><strong>What event occurred thirteen years after Uncle Tom's Cabin was written?</strong></p>
+                    <input type="text" class="sentence-input" placeholder="Your answer..." data-answer="Lincoln signed an order abolishing slavery">
+                </div>
+
+                <div class="passage-question">
+                    <div class="question-number">Question 4</div>
+                    <p><strong>Why did Harriet Beecher Stowe suddenly become famous?</strong></p>
+                    <input type="text" class="sentence-input" placeholder="Your answer..." data-answer="Her book catapulted her to world fame">
+                </div>
+
+                <div class="passage-question">
+                    <div class="question-number">Question 5</div>
+                    <p><strong>Which act described in the passage do you think is the most monstrous?</strong></p>
+                    <input type="text" class="sentence-input" placeholder="Your answer..." data-answer="Answers may vary - slavery itself, beating Uncle Tom to death, etc.">
+                </div>
+
+                <div class="passage-question">
+                    <div class="question-number">Question 6</div>
+                    <p><strong>Why were some people who didn't know English able to read Uncle Tom's Cabin?</strong></p>
+                    <input type="text" class="sentence-input" placeholder="Your answer..." data-answer="It was translated into many different languages">
+                </div>
+
+                <div class="passage-question">
+                    <div class="question-number">Question 7</div>
+                    <p><strong>What did Harriet Beecher Stowe's house provide for escaped slaves?</strong></p>
+                    <input type="text" class="sentence-input" placeholder="Your answer..." data-answer="It harbored them">
+                </div>
+
+                <div class="passage-question">
+                    <div class="question-number">Question 8</div>
+                    <p><strong>How did Uncle Tom respond when ordered to whip another slave?</strong></p>
+                    <input type="text" class="sentence-input" placeholder="Your answer..." data-answer="He steadfastly refused">
+                </div>
+
+                <div class="passage-question">
+                    <div class="question-number">Question 9</div>
+                    <p><strong>What did Simon Legree enjoy doing to his slaves?</strong></p>
+                    <input type="text" class="sentence-input" placeholder="Your answer..." data-answer="Inflicting severe punishment">
+                </div>
+
+                <div class="passage-question">
+                    <div class="question-number">Question 10</div>
+                    <p><strong>What kind of picture did the book paint of slave life?</strong></p>
+                    <input type="text" class="sentence-input" placeholder="Your answer..." data-answer="A grim picture">
+                </div>
+
+                <div class="passage-question">
+                    <div class="question-number">Question 11</div>
+                    <p><strong>What did Eliza feel when she learned her child would be sold?</strong></p>
+                    <input type="text" class="sentence-input" placeholder="Your answer..." data-answer="Agony">
+                </div>
+
+                <div class="passage-question">
+                    <div class="question-number">Question 12</div>
+                    <p><strong>What did the book help do to the American people?</strong></p>
+                    <input type="text" class="sentence-input" placeholder="Your answer..." data-answer="It helped rouse them to demand an end to slavery">
+                </div>
+
+                <div class="passage-question">
+                    <div class="question-number">Question 13</div>
+                    <p><strong>What did slave owners accuse Harriet Beecher Stowe of doing?</strong></p>
+                    <input type="text" class="sentence-input" placeholder="Your answer..." data-answer="Meddling in their lives">
+                </div>
+
+                <div class="passage-question">
+                    <div class="question-number">Question 14</div>
+                    <p><strong>What did Stowe continue to do in her speeches and writings?</strong></p>
+                    <input type="text" class="sentence-input" placeholder="Your answer..." data-answer="Denounce slavery">
+                </div>
+
+                <div class="passage-question">
+                    <div class="question-number">Question 15</div>
+                    <p><strong>Who is an important character in Uncle Tom's Cabin?</strong></p>
+                    <input type="text" class="sentence-input" placeholder="Your answer..." data-answer="Uncle Tom, Eliza, or other characters from the book">
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="btn" onclick="checkSectionE()">✅ Check My Answers</button>
+                <button class="btn secondary" onclick="showSection('quiz')">🧠 Ultimate Quiz Time!</button>
+            </div>
+        </div>
+
+        <!-- Ultimate Quiz Section -->
+        <div id="quiz" class="section">
+            <h2>🧠 Ultimate Quiz Challenge!</h2>
+            
+            <div class="fun-fact-box">
+                <h3>🎯 Final Challenge</h3>
+                <p>Time to test everything you've learned! This comprehensive quiz follows the exact format of the original test. Show off your mastery of these powerful words!</p>
+            </div>
+
+            <div class="quiz-container">
+                <h3 style="text-align: center; color: #c44569; margin-bottom: 25px;">Find a SYNONYM for each underlined word. Then fill in the circle next to your answer.</h3>
+                
+                <div class="quiz-question">
+                    <div class="question-number">1</div>
+                    <p>Purple is a <u><strong>combination</strong></u> of blue and red.</p>
+                    <div class="multiple-choice">
+                        <div class="choice-option" onclick="selectQuizChoice(this, 'q1', 'c')" data-value="a">(a) opposite</div>
+                        <div class="choice-option" onclick="selectQuizChoice(this, 'q1', 'c')" data-value="b">(b) example</div>
+                        <div class="choice-option" onclick="selectQuizChoice(this, 'q1', 'c')" data-value="c">(c) mix</div>
+                        <div class="choice-option" onclick="selectQuizChoice(this, 'q1', 'c')" data-value="d">(d) result</div>
+                    </div>
+                </div>
+
+                <div class="quiz-question">
+                    <div class="question-number">2</div>
+                    <p>The cruel dictator tried to <u><strong>abolish</strong></u> all freedoms in his country.</p>
+                    <div class="multiple-choice">
+                        <div class="choice-option" onclick="selectQuizChoice(this, 'q2', 'b')" data-value="a">(a) create</div>
+                        <div class="choice-option" onclick="selectQuizChoice(this, 'q2', 'b')" data-value="b">(b) eliminate</div>
+                        <div class="choice-option" onclick="selectQuizChoice(this, 'q2', 'b')" data-value="c">(c) improve</div>
+                        <div class="choice-option" onclick="selectQuizChoice(this, 'q2', 'b')" data-value="d">(d) expand</div>
+                    </div>
+                </div>
+
+                <div class="quiz-question">
+                    <div class="question-number">3</div>
+                    <p>The injured soldier felt great <u><strong>agony</strong></u> from his wounds.</p>
+                    <div class="multiple-choice">
+                        <div class="choice-option" onclick="selectQuizChoice(this, 'q3', 'd')" data-value="a">(a) relief</div>
+                        <div class="choice-option" onclick="selectQuizChoice(this, 'q3', 'd')" data-value="b">(b) comfort</div>
+                        <div class="choice-option" onclick="selectQuizChoice(this, 'q3', 'd')" data-value="c">(c) numbness</div>
+                        <div class="choice-option" onclick="selectQuizChoice(this, 'q3', 'd')" data-value="d">(d) suffering</div>
+                    </div>
+                </div>
+
+                <div class="quiz-question">
+                    <div class="question-number">4</div>
+                    <p>The ancient <u><strong>catapult</strong></u> hurled large stones at the enemy castle.</p>
+                    <div class="multiple-choice">
+                        <div class="choice-option" onclick="selectQuizChoice(this, 'q4', 'a')" data-value="a">(a) machine</div>
+                        <div class="choice-option" onclick="selectQuizChoice(this, 'q4', 'a')" data-value="b">(b) soldier</div>
+                        <div class="choice-option" onclick="selectQuizChoice(this, 'q4', 'a')" data-value="c">(c) tower</div>
+                        <div class="choice-option" onclick="selectQuizChoice(this, 'q4', 'a')" data-value="d">(d) weapon</div>
+                    </div>
+                </div>
+
+                <div class="quiz-question">
+                    <div class="question-number">5</div>
+                    <p>The main <u><strong>character</strong></u> in the story was very brave.</p>
+                    <div class="multiple-choice">
+                        <div class="choice-option" onclick="selectQuizChoice(this, 'q5', 'c')" data-value="a">(a) idea</div>
+                        <div class="choice-option" onclick="selectQuizChoice(this, 'q5', 'c')" data-value="b">(b) lesson</div>
+                        <div class="choice-option" onclick="selectQuizChoice(this, 'q5', 'c')" data-value="c">(c) person</div>
+                        <div class="choice-option" onclick="selectQuizChoice(this, 'q5', 'c')" data-value="d">(d) setting</div>
+                    </div>
+                </div>
+
+                <div class="quiz-question">
+                    <div class="question-number">6</div>
+                    <p>The protesters gathered to <u><strong>denounce</strong></u> the unfair law.</p>
+                    <div class="multiple-choice">
+                        <div class="choice-option" onclick="selectQuizChoice(this, 'q6', 'b')" data-value="a">(a) support</div>
+                        <div class="choice-option" onclick="selectQuizChoice(this, 'q6', 'b')" data-value="b">(b) criticize</div>
+                        <div class="choice-option" onclick="selectQuizChoice(this, 'q6', 'b')" data-value="c">(c) ignore</div>
+                        <div class="choice-option" onclick="selectQuizChoice(this, 'q6', 'b')" data-value="d">(d) study</div>
+                    </div>
+                </div>
+
+                <div class="quiz-question">
+                    <div class="question-number">7</div>
+                    <p>The argument began to <u><strong>escalate</strong></u> when voices were raised.</p>
+                    <div class="multiple-choice">
+                        <div class="choice-option" onclick="selectQuizChoice(this, 'q7', 'd')" data-value="a">(a) end</div>
+                        <div class="choice-option" onclick="selectQuizChoice(this, 'q7', 'd')" data-value="b">(b) calm down</div>
+                        <div class="choice-option" onclick="selectQuizChoice(this, 'q7', 'd')" data-value="c">(c) pause</div>
+                        <div class="choice-option" onclick="selectQuizChoice(this, 'q7', 'd')" data-value="d">(d) intensify</div>
+                    </div>
+                </div>
+
+                <div class="quiz-question">
+                    <div class="question-number">8</div>
+                    <p>The news about the accident was very <u><strong>grim</strong></u>.</p>
+                    <div class="multiple-choice">
+                        <div class="choice-option" onclick="selectQuizChoice(this, 'q8', 'a')" data-value="a">(a) disturbing</div>
+                        <div class="choice-option" onclick="selectQuizChoice(this, 'q8', 'a')" data-value="b">(b) encouraging</div>
+                        <div class="choice-option" onclick="selectQuizChoice(this, 'q8', 'a')" data-value="c">(c) amusing</div>
+                        <div class="choice-option" onclick="selectQuizChoice(this, 'q8', 'a')" data-value="d">(d) surprising</div>
+                    </div>
+                </div>
+
+                <div class="quiz-question">
+                    <div class="question-number">9</div>
+                    <p>The small boat found safety in the <u><strong>harbor</strong></u> during the storm.</p>
+                    <div class="multiple-choice">
+                        <div class="choice-option" onclick="selectQuizChoice(this, 'q9', 'c')" data-value="a">(a) ocean</div>
+                        <div class="choice-option" onclick="selectQuizChoice(this, 'q9', 'c')" data-value="b">(b) river</div>
+                        <div class="choice-option" onclick="selectQuizChoice(this, 'q9', 'c')" data-value="c">(c) port</div>
+                        <div class="choice-option" onclick="selectQuizChoice(this, 'q9', 'c')" data-value="d">(d) lake</div>
+                    </div>
+                </div>
+
+                <div class="quiz-question">
+                    <div class="question-number">10</div>
+                    <p>The bully tried to <u><strong>inflict</strong></u> pain on the smaller children.</p>
+                    <div class="multiple-choice">
+                        <div class="choice-option" onclick="selectQuizChoice(this, 'q10', 'b')" data-value="a">(a) prevent</div>
+                        <div class="choice-option" onclick="selectQuizChoice(this, 'q10', 'b')" data-value="b">(b) cause</div>
+                        <div class="choice-option" onclick="selectQuizChoice(this, 'q10', 'b')" data-value="c">(c) heal</div>
+                        <div class="choice-option" onclick="selectQuizChoice(this, 'q10', 'b')" data-value="d">(d) ignore</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quiz-container" style="margin-top: 30px;">
+                <h3 style="text-align: center; color: #c44569; margin-bottom: 25px;">Choose the BEST way to complete each sentence or answer each question. Then fill in the circle next to your answer.</h3>
+                
+                <div class="quiz-question">
+                    <div class="question-number">11</div>
+                    <p>To <u><strong>loathe</strong></u> something is to</p>
+                    <div class="multiple-choice">
+                        <div class="choice-option" onclick="selectQuizChoice(this, 'q11', 'd')" data-value="a">(a) want to get to know it.</div>
+                        <div class="choice-option" onclick="selectQuizChoice(this, 'q11', 'd')" data-value="b">(b) understand it completely.</div>
+                        <div class="choice-option" onclick="selectQuizChoice(this, 'q11', 'd')" data-value="c">(c) be curious about it.</div>
+                        <div class="choice-option" onclick="selectQuizChoice(this, 'q11', 'd')" data-value="d">(d) hate it greatly.</div>
+                    </div>
+                </div>
+
+                <div class="quiz-question">
+                    <div class="question-number">12</div>
+                    <p>A <u><strong>meddlesome</strong></u> person is one who</p>
+                    <div class="multiple-choice">
+                        <div class="choice-option" onclick="selectQuizChoice(this, 'q12', 'b')" data-value="a">(a) keeps to themselves.</div>
+                        <div class="choice-option" onclick="selectQuizChoice(this, 'q12', 'b')" data-value="b">(b) interferes in others' business.</div>
+                        <div class="choice-option" onclick="selectQuizChoice(this, 'q12', 'b')" data-value="c">(c) helps everyone they meet.</div>
+                        <div class="choice-option" onclick="selectQuizChoice(this, 'q12', 'b')" data-value="d">(d) stays very quiet.</div>
+                    </div>
+                </div>
+
+                <div class="quiz-question">
+                    <div class="question-number">13</div>
+                    <p>What is the best way to describe something <u><strong>monstrous</strong></u>?</p>
+                    <div class="multiple-choice">
+                        <div class="choice-option" onclick="selectQuizChoice(this, 'q13', 'c')" data-value="a">(a) It is very small.</div>
+                        <div class="choice-option" onclick="selectQuizChoice(this, 'q13', 'c')" data-value="b">(b) It is quite beautiful.</div>
+                        <div class="choice-option" onclick="selectQuizChoice(this, 'q13', 'c')" data-value="c">(c) It is shocking and horrible.</div>
+                        <div class="choice-option" onclick="selectQuizChoice(this, 'q13', 'c')" data-value="d">(d) It is perfectly normal.</div>
+                    </div>
+                </div>
+
+                <div class="quiz-question">
+                    <div class="question-number">14</div>
+                    <p>After the teacher's introduction, Mr. Smith stood up and gave his speech. Which best describes what the teacher did?</p>
+                    <div class="multiple-choice">
+                        <div class="choice-option" onclick="selectQuizChoice(this, 'q14', 'd')" data-value="a">(a) She gave a long speech.</div>
+                        <div class="choice-option" onclick="selectQuizChoice(this, 'q14', 'd')" data-value="b">(b) She embarrassed herself.</div>
+                        <div class="choice-option" onclick="selectQuizChoice(this, 'q14', 'd')" data-value="c">(c) She presented a slide show.</div>
+                        <div class="choice-option" onclick="selectQuizChoice(this, 'q14', 'd')" data-value="d">(d) She told the audience who Mr. Smith was.</div>
+                    </div>
+                </div>
+
+                <div class="quiz-question">
+                    <div class="question-number">15</div>
+                    <p>We were surprised by the <u><strong>tropical</strong></u> air in the greenhouse. In this sentence, tropical means</p>
+                    <div class="multiple-choice">
+                        <div class="choice-option" onclick="selectQuizChoice(this, 'q15', 'd')" data-value="a">(a) sweet-smelling.</div>
+                        <div class="choice-option" onclick="selectQuizChoice(this, 'q15', 'd')" data-value="b">(b) hot and dry.</div>
+                        <div class="choice-option" onclick="selectQuizChoice(this, 'q15', 'd')" data-value="c">(c) cool and fresh.</div>
+                        <div class="choice-option" onclick="selectQuizChoice(this, 'q15', 'd')" data-value="d">(d) hot and moist.</div>
+                    </div>
+                </div>
+
+                <div class="quiz-question">
+                    <div class="question-number">16</div>
+                    <p>To <u><strong>rouse</strong></u> someone from sleep is to</p>
+                    <div class="multiple-choice">
+                        <div class="choice-option" onclick="selectQuizChoice(this, 'q16', 'a')" data-value="a">(a) wake them up.</div>
+                        <div class="choice-option" onclick="selectQuizChoice(this, 'q16', 'a')" data-value="b">(b) sing them a lullaby.</div>
+                        <div class="choice-option" onclick="selectQuizChoice(this, 'q16', 'a')" data-value="c">(c) let them rest longer.</div>
+                        <div class="choice-option" onclick="selectQuizChoice(this, 'q16', 'a')" data-value="d">(d) cover them with blankets.</div>
+                    </div>
+                </div>
+
+                <div class="quiz-question">
+                    <div class="question-number">17</div>
+                    <p>A <u><strong>steadfast</strong></u> friend is one who</p>
+                    <div class="multiple-choice">
+                        <div class="choice-option" onclick="selectQuizChoice(this, 'q17', 'c')" data-value="a">(a) changes their mind often.</div>
+                        <div class="choice-option" onclick="selectQuizChoice(this, 'q17', 'c')" data-value="b">(b) moves very quickly.</div>
+                        <div class="choice-option" onclick="selectQuizChoice(this, 'q17', 'c')" data-value="c">(c) remains loyal and true.</div>
+                        <div class="choice-option" onclick="selectQuizChoice(this, 'q17', 'c')" data-value="d">(d) talks all the time.</div>
+                    </div>
+                </div>
+
+                <div class="quiz-question">
+                    <div class="question-number">18</div>
+                    <p>Maria <u><strong>translated</strong></u> the Spanish letter into English. This means that</p>
+                    <div class="multiple-choice">
+                        <div class="choice-option" onclick="selectQuizChoice(this, 'q18', 'b')" data-value="a">(a) Maria had the letter delivered to England.</div>
+                        <div class="choice-option" onclick="selectQuizChoice(this, 'q18', 'b')" data-value="b">(b) Maria put the letter into a different language.</div>
+                        <div class="choice-option" onclick="selectQuizChoice(this, 'q18', 'b')" data-value="c">(c) Maria made copies of the letter.</div>
+                        <div class="choice-option" onclick="selectQuizChoice(this, 'q18', 'b')" data-value="d">(d) Maria read the letter out loud.</div>
+                    </div>
+                </div>
+
+                <div class="quiz-question">
+                    <div class="question-number">19</div>
+                    <p>Unfortunately, Karen was able to <u><strong>extract</strong></u> some information about the surprise party. What does extract mean in this sentence?</p>
+                    <div class="multiple-choice">
+                        <div class="choice-option" onclick="selectQuizChoice(this, 'q19', 'd')" data-value="a">(a) promise to someone</div>
+                        <div class="choice-option" onclick="selectQuizChoice(this, 'q19', 'd')" data-value="b">(b) plan ahead of time</div>
+                        <div class="choice-option" onclick="selectQuizChoice(this, 'q19', 'd')" data-value="c">(c) spread secretly</div>
+                        <div class="choice-option" onclick="selectQuizChoice(this, 'q19', 'd')" data-value="d">(d) obtain with difficulty</div>
+                    </div>
+                </div>
+
+                <div class="quiz-question">
+                    <div class="question-number">20</div>
+                    <p>Mr. Martin made <u><strong>bland</strong></u> conversation with the woman sitting next to him on the plane. Their conversation was probably</p>
+                    <div class="multiple-choice">
+                        <div class="choice-option" onclick="selectQuizChoice(this, 'q20', 'c')" data-value="a">(a) lively.</div>
+                        <div class="choice-option" onclick="selectQuizChoice(this, 'q20', 'c')" data-value="b">(b) upsetting.</div>
+                        <div class="choice-option" onclick="selectQuizChoice(this, 'q20', 'c')" data-value="c">(c) unexciting.</div>
+                        <div class="choice-option" onclick="selectQuizChoice(this, 'q20', 'c')" data-value="d">(d) in a foreign language.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quiz-container" style="margin-top: 30px;">
+                <h3 style="text-align: center; color: #c44569; margin-bottom: 25px;">Complete each sentence using a vocabulary word from Lesson 6.</h3>
+                
+                <div class="quiz-question">
+                    <div class="question-number">21</div>
+                    <p>Until slavery was _____________ in America, many people suffered under this cruel system.</p>
+                    <input type="text" class="sentence-input" placeholder="Write vocabulary word..." data-answer="abolished">
+                </div>
+
+                <div class="quiz-question">
+                    <div class="question-number">22</div>
+                    <p>The _____________ in Uncle Tom's Cabin were so realistic that readers felt they knew them personally.</p>
+                    <input type="text" class="sentence-input" placeholder="Write vocabulary word..." data-answer="characters">
+                </div>
+
+                <div class="quiz-question">
+                    <div class="question-number">23</div>
+                    <p>Harriet Beecher Stowe continued to _____________ slavery in all her speeches and writings.</p>
+                    <input type="text" class="sentence-input" placeholder="Write vocabulary word..." data-answer="denounce">
+                </div>
+
+                <div class="quiz-question">
+                    <div class="question-number">24</div>
+                    <p>The conflict between North and South began to _____________ as tensions grew higher.</p>
+                    <input type="text" class="sentence-input" placeholder="Write vocabulary word..." data-answer="escalate">
+                </div>
+
+                <div class="quiz-question">
+                    <div class="question-number">25</div>
+                    <p>Uncle Tom's Cabin was _____________ into many languages so people around the world could read it.</p>
+                    <input type="text" class="sentence-input" placeholder="Write vocabulary word..." data-answer="translated">
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="btn" onclick="checkQuiz()">🏆 Check Ultimate Quiz</button>
+                <button class="btn secondary" onclick="showSection('results')">📊 See Final Results!</button>
+            </div>
+        </div>
+
+        <!-- Results Section -->
+        <div id="results" class="section">
+            <div class="results-container" id="finalResults">
+                <h2>🏆 Congratulations! Literary Master!</h2>
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <div class="score-display" id="finalScore">Your Score: 0/78</div>
+                <p id="finalMessage">You've completed your literary vocabulary adventure!</p>
+                
+                <div style="margin: 30px 0;">
+                    <h3>📊 Section Breakdown:</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin: 20px 0;">
+                        <div style="background: #e3f2fd; padding: 15px; border-radius: 10px;">
+                            <strong>Section A</strong><br>
+                            <span id="scoreA">0/10</span> Finding Meanings
+                        </div>
+                        <div style="background: #f3e5f5; padding: 15px; border-radius: 10px;">
+                            <strong>Section B</strong><br>
+                            <span id="scoreB">0/10</span> Just the Right Word
+                        </div>
+                        <div style="background: #e8f5e8; padding: 15px; border-radius: 10px;">
+                            <strong>Section C</strong><br>
+                            <span id="scoreC">0/8</span> Applying Meanings
+                        </div>
+                        <div style="background: #fff3e0; padding: 15px; border-radius: 10px;">
+                            <strong>Section D</strong><br>
+                            <span id="scoreD">0/10</span> Word Study
+                        </div>
+                        <div style="background: #fce4ec; padding: 15px; border-radius: 10px;">
+                            <strong>Section E</strong><br>
+                            <span id="scoreE">0/15</span> Passage
+                        </div>
+                        <div style="background: #e0f2f1; padding: 15px; border-radius: 10px;">
+                            <strong>Ultimate Quiz</strong><br>
+                            <span id="scoreQuiz">0/25</span> Comprehensive
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn" onclick="restartTest()">🔄 Try Again</button>
+                <button class="btn secondary" onclick="showSection('intro')">🏠 Back to Start</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentSection = 'intro';
+        let scores = {
+            sectionA: 0,
+            sectionB: 0,
+            sectionC: 0,
+            sectionD: 0,
+            sectionE: 0,
+            quiz: 0
+        };
+        let maxScores = {
+            sectionA: 10,
+            sectionB: 10,
+            sectionC: 8,
+            sectionD: 10,
+            sectionE: 15,
+            quiz: 25
+        };
+
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Update navigation
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            currentSection = sectionId;
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const totalSections = 6;
+            const completedSections = Object.values(scores).filter(score => score > 0).length;
+            const progress = (completedSections / totalSections) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+            document.getElementById('progressText').textContent = `Progress: ${Math.round(progress)}% Complete`;
+        }
+
+        function checkSectionA() {
+            let score = 0;
+            const inputs = document.querySelectorAll('#sectionA .sentence-input');
+            
+            inputs.forEach(input => {
+                const userAnswer = input.value.toLowerCase().trim();
+                const correctAnswer = input.dataset.answer.toLowerCase();
+                
+                if (userAnswer.includes(correctAnswer.split(' ').slice(-3).join(' ')) || 
+                    userAnswer.includes(correctAnswer.split(' ').slice(-4).join(' '))) {
+                    input.style.borderColor = '#28a745';
+                    input.style.backgroundColor = '#d4edda';
+                    score++;
+                } else {
+                    input.style.borderColor = '#dc3545';
+                    input.style.backgroundColor = '#f8d7da';
+                    input.placeholder = `Correct: ${input.dataset.answer}`;
+                }
+            });
+            
+            scores.sectionA = score;
+            alert(`Section A Complete! You got ${score} out of ${maxScores.sectionA} correct!`);
+            updateProgress();
+        }
+
+        function checkSectionB() {
+            let score = 0;
+            const inputs = document.querySelectorAll('#sectionB .replacement-input');
+            
+            inputs.forEach(input => {
+                const userAnswer = input.value.toLowerCase().trim();
+                const correctAnswer = input.dataset.answer.toLowerCase();
+                
+                if (userAnswer === correctAnswer || userAnswer === correctAnswer + 's' || userAnswer === correctAnswer + 'ed' || userAnswer === correctAnswer + 'ing') {
+                    input.style.borderColor = '#28a745';
+                    input.style.backgroundColor = '#d4edda';
+                    score++;
+                } else {
+                    input.style.borderColor = '#dc3545';
+                    input.style.backgroundColor = '#f8d7da';
+                    input.placeholder = `Correct: ${input.dataset.answer}`;
+                }
+            });
+            
+            scores.sectionB = score;
+            alert(`Section B Complete! You got ${score} out of ${maxScores.sectionB} correct!`);
+            updateProgress();
+        }
+
+        function selectChoice(element, questionId, correctAnswers) {
+            const value = element.dataset.value;
+            element.classList.toggle('selected');
+            
+            setTimeout(() => {
+                if (correctAnswers.includes(value)) {
+                    element.classList.add('correct');
+                } else {
+                    element.classList.add('incorrect');
+                }
+            }, 500);
+        }
+
+        function checkSectionC() {
+            let score = 0;
+            const questions = document.querySelectorAll('#sectionC .question-container');
+            
+            questions.forEach((question, index) => {
+                const selectedOptions = question.querySelectorAll('.choice-option.selected');
+                const correctOptions = question.querySelectorAll('.choice-option.correct');
+                
+                if (selectedOptions.length === correctOptions.length) {
+                    let allCorrect = true;
+                    selectedOptions.forEach(option => {
+                        if (!option.classList.contains('correct')) {
+                            allCorrect = false;
+                        }
+                    });
+                    if (allCorrect) score++;
+                }
+            });
+            
+            scores.sectionC = score;
+            alert(`Section C Complete! You got ${score} out of ${maxScores.sectionC} correct!`);
+            updateProgress();
+        }
+
+        function checkSectionD() {
+            let score = 0;
+            const inputs = document.querySelectorAll('#sectionD .sentence-input');
+            
+            inputs.forEach(input => {
+                const userAnswer = input.value.toLowerCase().trim();
+                const correctAnswer = input.dataset.answer.toLowerCase();
+                
+                if (userAnswer === correctAnswer) {
+                    input.style.borderColor = '#28a745';
+                    input.style.backgroundColor = '#d4edda';
+                    score++;
+                } else {
+                    input.style.borderColor = '#dc3545';
+                    input.style.backgroundColor = '#f8d7da';
+                    input.placeholder = `Correct: ${input.dataset.answer}`;
+                }
+            });
+            
+            scores.sectionD = score;
+            alert(`Section D Complete! You got ${score} out of ${maxScores.sectionD} correct!`);
+            updateProgress();
+        }
+
+        function checkSectionE() {
+            let score = 0;
+            const inputs = document.querySelectorAll('#sectionE .sentence-input');
+            
+            inputs.forEach(input => {
+                const userAnswer = input.value.toLowerCase().trim();
+                const correctAnswer = input.dataset.answer.toLowerCase();
+                
+                if (userAnswer.includes(correctAnswer.split(' ')[0]) || 
+                    correctAnswer.split(' ').some(word => userAnswer.includes(word))) {
+                    input.style.borderColor = '#28a745';
+                    input.style.backgroundColor = '#d4edda';
+                    score++;
+                } else {
+                    input.style.borderColor = '#dc3545';
+                    input.style.backgroundColor = '#f8d7da';
+                    input.placeholder = `Suggested: ${input.dataset.answer}`;
+                }
+            });
+            
+            scores.sectionE = score;
+            alert(`Section E Complete! You got ${score} out of ${maxScores.sectionE} correct!`);
+            updateProgress();
+        }
+
+        function selectQuizChoice(element, questionId, correctAnswer) {
+            const questionContainer = element.closest('.quiz-question');
+            const choices = questionContainer.querySelectorAll('.choice-option');
+            
+            choices.forEach(choice => choice.classList.remove('selected'));
+            element.classList.add('selected');
+            
+            // Store the answer
+            element.closest('.quiz-question').dataset.answer = element.dataset.value;
+            element.closest('.quiz-question').dataset.correct = correctAnswer;
+        }
+
+        function checkQuiz() {
+            let score = 0;
+            
+            // Check multiple choice questions (1-20)
+            const mcQuestions = document.querySelectorAll('#quiz .quiz-question');
+            mcQuestions.forEach(question => {
+                const selectedAnswer = question.dataset.answer;
+                const correctAnswer = question.dataset.correct;
+                const selectedChoice = question.querySelector('.choice-option.selected');
+                
+                if (selectedChoice) {
+                    if (selectedAnswer === correctAnswer) {
+                        selectedChoice.classList.add('correct');
+                        score++;
+                    } else {
+                        selectedChoice.classList.add('incorrect');
+                        // Show correct answer
+                        const correctChoice = question.querySelector(`[data-value="${correctAnswer}"]`);
+                        if (correctChoice) {
+                            correctChoice.classList.add('correct');
+                            correctChoice.style.border = '3px solid #28a745';
+                        }
+                    }
+                }
+            });
+            
+            // Check fill-in-the-blank questions (21-25)
+            const fillInInputs = document.querySelectorAll('#quiz .sentence-input');
+            fillInInputs.forEach(input => {
+                const userAnswer = input.value.toLowerCase().trim();
+                const correctAnswer = input.dataset.answer.toLowerCase();
+                
+                if (userAnswer === correctAnswer) {
+                    input.style.borderColor = '#28a745';
+                    input.style.backgroundColor = '#d4edda';
+                    score++;
+                } else {
+                    input.style.borderColor = '#dc3545';
+                    input.style.backgroundColor = '#f8d7da';
+                    input.placeholder = `Correct: ${input.dataset.answer}`;
+                }
+            });
+            
+            scores.quiz = score;
+            alert(`Ultimate Quiz Complete! You got ${score} out of ${maxScores.quiz} correct!\n\nThis quiz follows the exact format of the original test with:\n- Synonym identification (Questions 1-10)\n- Sentence completion (Questions 11-20)\n- Fill-in-the-blank (Questions 21-25)`);
+            updateProgress();
+            showFinalResults();
+        }
+
+        function showFinalResults() {
+            const totalScore = Object.values(scores).reduce((a, b) => a + b, 0);
+            const totalPossible = Object.values(maxScores).reduce((a, b) => a + b, 0);
+            const percentage = Math.round((totalScore / totalPossible) * 100);
+            
+            document.getElementById('finalScore').textContent = `Your Score: ${totalScore}/${totalPossible} (${percentage}%)`;
+            document.getElementById('scoreA').textContent = `${scores.sectionA}/${maxScores.sectionA}`;
+            document.getElementById('scoreB').textContent = `${scores.sectionB}/${maxScores.sectionB}`;
+            document.getElementById('scoreC').textContent = `${scores.sectionC}/${maxScores.sectionC}`;
+            document.getElementById('scoreD').textContent = `${scores.sectionD}/${maxScores.sectionD}`;
+            document.getElementById('scoreE').textContent = `${scores.sectionE}/${maxScores.sectionE}`;
+            document.getElementById('scoreQuiz').textContent = `${scores.quiz}/${maxScores.quiz}`;
+            
+            let message = '';
+            if (percentage >= 90) {
+                message = '🌟 Outstanding! You\'ve mastered the power of words!';
+            } else if (percentage >= 80) {
+                message = '🎉 Excellent work! You\'re a literary vocabulary champion!';
+            } else if (percentage >= 70) {
+                message = '👍 Good job! Keep exploring the world of words!';
+            } else if (percentage >= 60) {
+                message = '📚 Nice effort! Practice more to unlock word mastery!';
+            } else {
+                message = '🌱 Keep studying! Every great writer started somewhere!';
+            }
+            
+            document.getElementById('finalMessage').textContent = message;
+            document.getElementById('finalResults').style.display = 'block';
+        }
+
+        function restartTest() {
+            scores = {
+                sectionA: 0,
+                sectionB: 0,
+                sectionC: 0,
+                sectionD: 0,
+                sectionE: 0,
+                quiz: 0
+            };
+            
+            document.querySelectorAll('input').forEach(input => {
+                input.value = '';
+                input.style.borderColor = '#ddd';
+                input.style.backgroundColor = 'white';
+                input.placeholder = input.placeholder.includes('Correct:') ? 'Your answer...' : input.placeholder;
+            });
+            
+            document.querySelectorAll('.choice-option').forEach(element => {
+                element.classList.remove('selected', 'correct', 'incorrect');
+                element.style.backgroundColor = '';
+                element.style.border = '';
+            });
+            
+            document.querySelectorAll('.quiz-question').forEach(question => {
+                question.removeAttribute('data-answer');
+                question.removeAttribute('data-correct');
+            });
+            
+            document.getElementById('finalResults').style.display = 'none';
+            updateProgress();
+        }
+
+        updateProgress();
+    </script>
+</body>
+</html>
